@@ -1,0 +1,14 @@
+{
+  "name": "nxgen-airport-launcher",
+  "version": "1.0.0",
+  "description": "Lanceur unifié pour le projet NXGen-Airport",
+  "scripts": {
+    "start": "concurrently -c \"blue,green,magenta\" -n \"API,WEB,VISION\" \"npm run api\" \"npm run web\" \"npm run vision\"",
+    "api": ".\\.venv\\Scripts\\python.exe -m uvicorn main:app --reload",
+    "web": "cd nxgen-frontend && npm run dev",
+    "vision": ".\\.venv\\Scripts\\python.exe vision_manager.py"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
